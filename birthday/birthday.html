@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Love Birthday Surprise 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:linear-gradient(160deg,#1a002b,#05000a,#2b0040);
+  min-height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  font-family:'Pacifico',cursive;
+  text-align:center;
+}
+
+/* floating hearts */
+.love-bg{position:fixed;inset:0;pointer-events:none;}
+.love{
+  position:absolute;
+  font-size:2.2rem;
+  opacity:0.45;
+  animation: floatlove linear infinite;
+}
+@keyframes floatlove{
+  from{transform:translateY(120vh) rotate(0deg);}
+  to{transform:translateY(-120vh) rotate(360deg);}
+}
+
+/* glass container */
+.container{
+  z-index:2;
+  max-width:600px;
+  padding:25px;
+  display:none;
+  opacity:0;
+  border-radius:25px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter: blur(6px);
+  box-shadow:0 0 30px rgba(255,105,180,0.4);
+  animation:fadeIn 2s forwards;
+}
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(0.7) translateY(50px);}
+  to{opacity:1; transform:scale(1) translateY(0);}
+}
+
+/* glow text */
+h1{
+  font-size:2.4rem;
+  color:#ff69b4;
+  text-shadow:0 0 20px hotpink,0 0 40px deeppink;
+}
+
+/* image */
+.love-img{
+  width:220px;
+  margin:20px 0;
+  border-radius:25px;
+  box-shadow:0 0 35px hotpink;
+  animation:bounceImg 3s infinite;
+}
+@keyframes bounceImg{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-15px);}
+}
+
+/* button */
+.button{
+  margin-top:20px;
+  padding:14px 36px;
+  border:none;
+  border-radius:40px;
+  background:linear-gradient(45deg,#ff1493,#8a2be2);
+  color:white;
+  font-size:1.2rem;
+  cursor:pointer;
+  box-shadow:0 0 25px #ff1493;
+}
+
+/* message */
+.message{
+  margin-top:25px;
+  padding:25px;
+  background:rgba(255,255,255,0.12);
+  border-radius:15px;
+  border:1px solid hotpink;
+  display:none;
+  line-height:1.7;
+  font-size:1.2rem;
+}
+
+/* typing text */
+#typedText{
+  white-space:pre-line;
+}
+
+/* loading */
+.loading{
+  font-size:4rem;
+  color:hotpink;
+}
+
+/* click love text */
+.love-text{
+  position:absolute;
+  font-size:1.8rem;
+  color:#ff4da6;
+  text-shadow:0 0 10px hotpink,0 0 20px deeppink;
+  animation: popLove 1.5s forwards;
+  pointer-events:none;
+}
+@keyframes popLove{
+  0%{opacity:0;transform:scale(0.3);}
+  50%{opacity:1;transform:scale(1.2);}
+  100%{opacity:0;transform:translateY(-40px);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="love-bg" id="loveBg"></div>
+
+<div id="loading" class="loading">
+  <span id="count">3</span>
+  <p style="font-size:1.2rem;color:#ccc;">অপেক্ষা করো জান 💖</p>
+</div>
+
+<div id="main" class="container">
+  <h1>🎀 Happy Birthday My Love 🎀</h1>
+  <img id="slideImg" src="img1.jpg" class="love-img">
+  <p>তুই আমার সবচেয়ে সুন্দর উপহার 💝</p>
+
+  <button id="btn" class="button">গান বাজছে 🎵</button>
+
+  <div id="msg" class="message">
+    <div id="typedText"></div>
+  </div>
+</div>
+
+<audio id="music" src="music.mp3"></audio>
+
+<script>
+/* floating hearts */
+const loveBg=document.getElementById("loveBg");
+const emojis=["💖","💕","💘","💞","💗","❤️‍🔥","🌸"];
+for(let i=0;i<40;i++){
+  let d=document.createElement("div");
+  d.className="love";
+  d.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+  d.style.left=Math.random()*100+"vw";
+  d.style.animationDuration=(8+Math.random()*6)+"s";
+  loveBg.appendChild(d);
+}
+
+/* countdown */
+let c=3;
+const count=document.getElementById("count");
+const loading=document.getElementById("loading");
+const main=document.getElementById("main");
+
+let timer=setInterval(()=>{
+  c--;
+  count.innerText=c;
+  if(c==0){
+    clearInterval(timer);
+    loading.style.display="none";
+    main.style.display="block";
+  }
+},1000);
+
+/* slideshow */
+const imgs=["img1.jpg","img2.jpg","img3.jpg"];
+let i=0;
+const slideImg=document.getElementById("slideImg");
+setInterval(()=>{
+  i=(i+1)%imgs.length;
+  slideImg.src=imgs[i];
+},3000);
+
+/* typing animation */
+const text=`EROIRIORIOERIO
+
+FWPFOF  
+
+LFDOWDOW`;
+let idx=0;
+function typeText(){
+  if(idx<text.length){
+    document.getElementById("typedText").innerText+=text.charAt(idx);
+    idx++;
+    setTimeout(typeText,60);
+  }
+}
+
+/* button */
+const btn=document.getElementById("btn");
+const msg=document.getElementById("msg");
+const music=document.getElementById("music");
+
+btn.onclick=()=>{
+  msg.style.display="block";
+  typeText();
+  music.play();
+  btn.disabled=true;
+};
+
+/* click love text */
+document.addEventListener("click",e=>{
+  const t=document.createElement("div");
+  t.className="love-text";
+  t.innerText="I love You Mili🖤";
+  t.style.left=e.pageX+"px";
+  t.style.top=e.pageY+"px";
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),1500);
+});
+</script>
+
+</body>
+</html>
